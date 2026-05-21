@@ -52,6 +52,7 @@ export function ProductCard({ product, className }: ProductCardProps) {
           src={product.image}
           alt={product.name}
           fill
+          sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
           className="object-cover transition-transform duration-500 group-hover:scale-105"
         />
         {/* Badges */}
@@ -62,12 +63,12 @@ export function ProductCard({ product, className }: ProductCardProps) {
             </Badge>
           )}
         </div>
-        
+
         {/* Wishlist Action */}
         <div className="absolute top-3 right-3 z-20 opacity-0 group-hover:opacity-100 transition-all duration-300">
-          <Button 
-            size="icon" 
-            variant="secondary" 
+          <Button
+            size="icon"
+            variant="secondary"
             className="h-8 w-8 rounded-full bg-white/90 dark:bg-black/80 backdrop-blur-md text-gray-900 dark:text-gray-100 border-none hover:bg-rose-500 hover:text-white shadow-sm transition-colors"
             onClick={(e) => { e.preventDefault(); }}
             aria-label="Add to wishlist"
@@ -78,11 +79,11 @@ export function ProductCard({ product, className }: ProductCardProps) {
 
         {/* Desktop Quick Add */}
         <div className="absolute inset-x-3 bottom-3 z-20 opacity-0 group-hover:opacity-100 transition-all duration-300">
-          <Button 
+          <Button
             className={cn(
               "w-full h-9 rounded-xl font-semibold text-xs shadow-md transition-all duration-300",
-              isAdded 
-                ? "bg-green-500 hover:bg-green-600 text-white" 
+              isAdded
+                ? "bg-green-500 hover:bg-green-600 text-white"
                 : "bg-brand-primary hover:bg-brand-dark text-white"
             )}
             onClick={handleAddToCart}
@@ -99,7 +100,7 @@ export function ProductCard({ product, className }: ProductCardProps) {
           </Button>
         </div>
       </Link>
-      
+
       <div className="p-3 flex flex-col flex-1">
         <div className="flex items-center justify-between mb-1">
           {product.category && (
@@ -114,13 +115,13 @@ export function ProductCard({ product, className }: ProductCardProps) {
             </div>
           )}
         </div>
-        
+
         <Link href={`/products/${product.id}`} className="block mb-2">
           <h3 className="font-semibold text-gray-900 dark:text-gray-100 text-sm leading-tight line-clamp-2 transition-colors group-hover:text-brand-primary">
             {product.name}
           </h3>
         </Link>
-        
+
         <div className="flex items-center justify-between mt-auto pt-2 border-t border-gray-50 dark:border-gray-800">
           <div className="flex flex-col">
             {product.originalPrice && (
@@ -132,14 +133,14 @@ export function ProductCard({ product, className }: ProductCardProps) {
               {formatMMK(product.price)}
             </span>
           </div>
-          
-          <Button 
-            variant="outline" 
-            size="icon" 
+
+          <Button
+            variant="outline"
+            size="icon"
             className={cn(
               "h-8 w-8 rounded-xl md:hidden transition-all duration-300",
-              isAdded 
-                ? "bg-green-500 border-green-500 text-white" 
+              isAdded
+                ? "bg-green-500 border-green-500 text-white"
                 : "border-brand-primary/20 text-brand-primary hover:bg-brand-primary hover:text-white"
             )}
             onClick={handleAddToCart}

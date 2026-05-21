@@ -102,3 +102,21 @@ export function useVerifyEmail() {
     mutationFn: (token) => authService.verifyEmail(token),
   });
 }
+
+/** Unified auth hook for convenient access to user state and actions */
+export function useAuth() {
+  const { user, isAuthenticated } = useAuthStore();
+  const isAdmin = user?.role === 'admin';
+  const { mutateAsync: login } = useLogin();
+  const { mutateAsync: logout } = useLogout();
+  const { mutateAsync: register } = useRegister();
+
+  return { 
+    user, 
+    isAuthenticated, 
+    isAdmin, 
+    login, 
+    logout,
+    register
+  };
+}

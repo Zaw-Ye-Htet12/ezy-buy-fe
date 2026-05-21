@@ -1,5 +1,5 @@
 // ── Auth ────────────────────────────────────────────────────────────────────
-export { useCurrentUser, useLogin, useRegister, useLogout } from './useAuth';
+export { useCurrentUser, useLogin, useRegister, useLogout, useAuth } from './useAuth';
 
 // ── Products ────────────────────────────────────────────────────────────────
 export { useProducts, useProduct, useCategories } from './useProducts';
@@ -15,6 +15,7 @@ export {
   useCancelOrder,
   useUploadPaymentSlip,
   useValidateDelivery,
+  useTrackOrder,
 } from './useOrders';
 
 // ── Addresses ───────────────────────────────────────────────────────────────

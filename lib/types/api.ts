@@ -159,6 +159,7 @@ export interface Order {
   estimatedReadyTime?: string;
   deliveryPersonId?: string;
   cancelReason?: string;
+  payments?: any[];
   createdAt: string;
   updatedAt: string;
 }
@@ -210,10 +211,11 @@ export interface PlaceOrderPayload {
     quantity: number;
     selectedOptions?: { optionId: string; valueId: string }[];
   }[];
-  paymentMethod: PaymentMethod;
   addressId?: string;
-  pickupSlotId?: string;
-  note?: string;
+  slotId?: string;
+  guestName?: string;
+  guestPhone?: string;
+  specialInstructions?: string;
 }
 
 // ─── Admin ──────────────────────────────────────────────────────────────────

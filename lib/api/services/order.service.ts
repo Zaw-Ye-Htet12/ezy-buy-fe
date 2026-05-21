@@ -33,25 +33,38 @@ export const orderService = {
 
   // ── Payment ─────────────────────────────────────────────────────────────
 
-  uploadPaymentSlip: async (orderId: string, file: File, transactionRef?: string): Promise<void> => {
+  uploadPaymentSlip: async (
+    orderId: string,
+    file: File,
+    paymentMethod: string,
+    amount: number,
+    transactionRef?: string
+  ): Promise<void> => {
     const formData = new FormData();
-    formData.append('file', file);
+    formData.append('slip', file);
+    formData.append('orderId', orderId);
+    formData.append('paymentMethod', paymentMethod);
+    formData.append('amount', String(amount));
     if (transactionRef) {
       formData.append('transactionRef', transactionRef);
     }
-    await apiClient.post(`/orders/${orderId}/payment-slip`, formData, {
+    await apiClient.post('/payments/submit', formData, {
       headers: { 'Content-Type': 'multipart/form-data' },
     });
   },
 
   getPaymentStatus: async (orderId: string): Promise<{ status: string; rejectionReason?: string }> => {
-    const { data } = await apiClient.get(`/orders/${orderId}/payment`);
-    return data;
+    const { data } = await apiClient.get<any>(`/orders/${orderId}`);
+    const latestPayment = data.payments?.[0];
+    return {
+      status: data.status,
+      rejectionReason: latestPayment?.rejectionReason || undefined,
+    };
   },
 
   getQrCode: async (orderId: string): Promise<{ qrCodeUrl: string }> => {
-    const { data } = await apiClient.get(`/orders/${orderId}/qr-code`);
-    return data;
+    const { data } = await apiClient.get<{ qrDataUrl: string }>(`/orders/${orderId}/qr`);
+    return { qrCodeUrl: data.qrDataUrl };
   },
 
   // ── Delivery ────────────────────────────────────────────────────────────
@@ -64,7 +77,13 @@ export const orderService = {
   // ── Payment Accounts (public listing) ───────────────────────────────────
 
   getPaymentAccounts: async (): Promise<PaymentAccount[]> => {
-    const { data } = await apiClient.get<PaymentAccount[]>('/payment-accounts');
+    const { data } = await apiClient.get<PaymentAccount[]>('/payments/accounts');
+    return data;
+  },
+  // ── Tracking ─────────────────────────────────────────────────────────────
+
+  trackOrder: async (orderNumber: string): Promise<Order> => {
+    const { data } = await apiClient.get<Order>(`/orders/track/${orderNumber}`);
     return data;
   },
 };

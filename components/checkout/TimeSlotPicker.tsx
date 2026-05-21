@@ -38,6 +38,14 @@ function generateSlots(): { date: Date; label: string; slots: TimeSlot[] }[] {
   const dayLabel = 'Today';
 
   const slots: TimeSlot[] = [];
+
+  // Add "Immediate" option
+  slots.push({
+    id: 'immediate',
+    label: 'Immediate / Pick up now',
+    time: now.toISOString(),
+  });
+
   // Generate 30-minute slots from 09:00 to 19:30 (last slot starts at 19:30)
   for (let hour = 9; hour < 20; hour++) {
     for (const min of [0, 30]) {

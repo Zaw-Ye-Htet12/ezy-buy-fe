@@ -18,7 +18,7 @@ const PAYMENT_LABELS: Record<PaymentMethod, string> = {
 interface PaymentMethodSelectorProps {
   accounts: PaymentAccount[];
   selectedId: string | null;
-  onSelect: (account: PaymentAccount) => void;
+  onSelect: (id: string) => void;
 }
 
 export function PaymentMethodSelector({
@@ -34,7 +34,7 @@ export function PaymentMethodSelector({
           <button
             key={account.id}
             type="button"
-            onClick={() => onSelect(account)}
+            onClick={() => onSelect(account.id)}
             className={cn(
               'w-full flex items-center gap-3 p-4 rounded-xl border transition-all duration-200 text-left',
               isSelected

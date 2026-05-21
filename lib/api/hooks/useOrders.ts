@@ -46,6 +46,16 @@ export function usePaymentStatus(orderId: string | undefined) {
   });
 }
 
+/** Public order tracking for guests */
+export function useTrackOrder(orderNumber: string | undefined) {
+  return useQuery<Order>({
+    queryKey: queryKeys.orders.detail(orderNumber!), // Reusing detail key for simplicity, or we could add a tracking key
+    queryFn: () => orderService.trackOrder(orderNumber!),
+    enabled: !!orderNumber,
+    staleTime: 30 * 1000,
+  });
+}
+
 /** QR code for click & collect — static after generation */
 export function useOrderQrCode(orderId: string | undefined, enabled = true) {
   return useQuery({
@@ -97,9 +107,13 @@ export function useCancelOrder() {
 export function useUploadPaymentSlip() {
   const queryClient = useQueryClient();
 
-  return useMutation<void, Error, { orderId: string; file: File; transactionRef?: string }>({
-    mutationFn: ({ orderId, file, transactionRef }) =>
-      orderService.uploadPaymentSlip(orderId, file, transactionRef),
+  return useMutation<
+    void,
+    Error,
+    { orderId: string; file: File; paymentMethod: string; amount: number; transactionRef?: string }
+  >({
+    mutationFn: ({ orderId, file, paymentMethod, amount, transactionRef }) =>
+      orderService.uploadPaymentSlip(orderId, file, paymentMethod, amount, transactionRef),
     onSuccess: (_data, { orderId }) => {
       queryClient.invalidateQueries({ queryKey: queryKeys.orders.payment(orderId) });
       queryClient.invalidateQueries({ queryKey: queryKeys.orders.detail(orderId) });

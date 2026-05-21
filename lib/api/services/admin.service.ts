@@ -92,12 +92,12 @@ export const adminService = {
   // ── Payment Accounts ───────────────────────────────────────────────────
 
   getPaymentAccounts: async (): Promise<PaymentAccount[]> => {
-    const { data } = await apiClient.get<PaymentAccount[]>('/admin/payment-accounts');
+    const { data } = await apiClient.get<PaymentAccount[]>('/admin/payments/accounts');
     return data;
   },
 
   createPaymentAccount: async (payload: Partial<PaymentAccount>): Promise<PaymentAccount> => {
-    const { data } = await apiClient.post<PaymentAccount>('/admin/payment-accounts', payload);
+    const { data } = await apiClient.post<PaymentAccount>('/admin/payments/accounts', payload);
     return data;
   },
 
@@ -106,7 +106,7 @@ export const adminService = {
     payload: Partial<PaymentAccount>
   ): Promise<PaymentAccount> => {
     const { data } = await apiClient.patch<PaymentAccount>(
-      `/admin/payment-accounts/${id}`,
+      `/admin/payments/accounts/${id}`,
       payload
     );
     return data;

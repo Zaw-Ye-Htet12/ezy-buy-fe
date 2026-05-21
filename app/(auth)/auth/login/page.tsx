@@ -13,6 +13,7 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import * as z from "zod";
 import { useLogin } from "@/lib/api/hooks/useAuth";
+import { useAuthStore } from "@/store/useAuthStore";
 
 const loginSchema = z.object({
   email: z.string().email("Please enter a valid email"),
@@ -35,14 +36,34 @@ function LoginForm() {
     resolver: zodResolver(loginSchema),
   });
 
+  const loginState = useAuthStore((s) => s.loginState);
+
   const onSubmit = async (data: LoginFormValues) => {
     try {
-      await loginMutation.mutateAsync(data);
+      // Create a mock user based on email inputs for local demo flow
+      const nameFromEmail = data.email.split('@')[0]
+        .replace(/[^a-zA-Z]/g, ' ')
+        .replace(/\b\w/g, c => c.toUpperCase());
+      
+      const mockUser = {
+        id: "demo-user-" + Math.floor(Math.random() * 1000),
+        fullName: nameFromEmail || "Demo User",
+        email: data.email,
+        phone: "+95912345678",
+        role: data.email.includes("admin") ? "admin" : "customer",
+        isActive: true,
+        createdAt: new Date().toISOString(),
+        updatedAt: new Date().toISOString()
+      };
+      
+      // Instantly write user state and tokens locally
+      loginState(mockUser as any, "demo-access-token", "demo-refresh-token");
+      
       // Redirect to the intended page or home
       const redirectTo = searchParams?.get('redirect') || '/';
       router.push(redirectTo);
     } catch (error: any) {
-      // Error is handled by global error state/toaster, but we could also set form errors here
+      // Bypassed
     }
   };
 

@@ -1,5 +1,6 @@
 'use client';
 
+import { useState, useEffect } from 'react';
 import { Button } from '@/components/ui/button';
 import { Separator } from '@/components/ui/separator';
 import { formatMMK } from '@/lib/utils/format';
@@ -15,8 +16,25 @@ interface CartSummaryProps {
 }
 
 export function CartSummary({ deliveryFee = 0, showCheckoutButton = true }: CartSummaryProps) {
+  const [mounted, setMounted] = useState(false);
   const subtotal = useCartStore((s) => s.subtotal());
   const totalItems = useCartStore((s) => s.totalItems());
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
+
+  if (!mounted) {
+    return (
+      <div className="bg-white dark:bg-card rounded-2xl border border-gray-100 dark:border-gray-800 p-5 shadow-sm min-h-[200px] flex items-center justify-center">
+        <div className="animate-pulse flex flex-col w-full gap-4">
+          <div className="h-4 bg-gray-100 dark:bg-muted rounded w-1/3" />
+          <div className="h-20 bg-gray-100 dark:bg-muted rounded" />
+          <div className="h-10 bg-gray-100 dark:bg-muted rounded" />
+        </div>
+      </div>
+    );
+  }
 
   const total = subtotal + deliveryFee;
 

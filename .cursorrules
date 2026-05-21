@@ -1,0 +1,43 @@
+# Ezy-Buy Frontend Developer Rules & Guidelines
+
+You are an advanced AI coding assistant working on the Ezy-Buy Frontend. Adhere strictly to the styling, architectural, and component-design rules detailed below.
+
+## 1. Core Architecture & Stack
+- **Next.js 15 App Router**: Always use the App Router configuration (under `src/app/` folder structure). Never write code for the Pages Router.
+- **Strict TypeScript**: Avoid `any` types. Provide full typing for api responses, state handlers, and hook returns.
+- **Axios HTTP Client**: Use the preconfigured axios instance in `src/lib/api.ts` which handles JWT interceptors and auto-token-refresh.
+- **Form Patterns**: Always use `React Hook Form` + `Zod` validation. Implement inline error states and clear loading spinners on all forms.
+
+## 2. Branding, Colors & Typography (NON-NEGOTIABLE)
+- **Palette**:
+  - Primary CTA & Accents: `#e11d48` (rose-600 / `--brand-primary`)
+  - Backgrounds, hover fills & selected cards: `#fde6f3` (rose-50 / `--brand-light`)
+  - Hover states on primary buttons: `#9f0f35` (rose-800 / `--brand-dark`)
+  - Cards, inputs, surfaces: `#ffffff`
+  - Heading Text: `#111827` (gray-900)
+  - Body Text: `#6b7280` (gray-500)
+- **Status Colors**:
+  - `pending`: amber-500 (`bg-amber-50`)
+  - `pending_payment_verification`: blue-500 (`bg-blue-50`)
+  - `confirmed`: green-600 (`bg-green-50`)
+  - `preparing`: orange-500 (`bg-orange-50`)
+  - `ready`: teal-600 (`bg-teal-50`)
+  - `out_for_delivery`: purple-600 (`bg-purple-50`)
+  - `delivered`: green-700 (`bg-green-50`)
+  - `cancelled`: red-600 (`bg-red-50`)
+- **Typography**: Font family is **Inter**. Always format MMK currency as "X,XXX MMK" using `formatMMK()`.
+- **Anti-Patterns (DO NOT USE)**:
+  - ❌ Never use generic/playful purple gradients or default AI aesthetics.
+  - ❌ No inline styles—Tailwind classes only.
+  - ❌ No emojis as icons—use Lucide icons.
+  - ❌ No `<img>` tags for products—use Next.js `<Image />` component.
+
+## 3. UI/UX & Layout Patterns
+- **Fulfillment Selectors**: Use styled two-column card buttons (Click & Collect vs. Home Delivery). Never use generic radio inputs.
+- **Order Tracking**: Use a visual horizontal stepper tracker (`OrderStatusTracker`) instead of a simple text badge.
+- **Mobile First**: Minimum tap height is `h-11` (44px) for mobile targets. Always align primary action CTAs as full-width at the bottom on screen sizes below `md` breakpoint (375px).
+- **Asynchronous States**: Always display loading skeleton loaders (e.g. `ProductCardSkeleton`) and disable buttons with spinner overlays (`Loader2`) during API operations.
+- **User Feedback**: Trigger toast notifications (`useToast`) for all success and error state updates.
+
+## 4. Context References
+- Before modifying or implementing UI routes, cross-reference `ezy-buy-brd.v2.md` and `ezy-buy-design-sys.md` in the root workspace directory.
